@@ -1,0 +1,27 @@
+{
+  "name": "joytech-ble",
+  "version": "0.1.0",
+  "description": "React Native (Android) bridge for Joytech blood pressure cuffs: BLE scan, connect, measurement events, and auto-connect.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "react-native": "src/index.ts",
+  "source": "src/index.ts",
+  "files": [
+    "src",
+    "android",
+    "README.md"
+  ],
+  "keywords": [
+    "react-native",
+    "bluetooth",
+    "ble",
+    "blood-pressure",
+    "joytech"
+  ],
+  "peerDependencies": {
+    "react": ">=18",
+    "react-native": ">=0.73"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

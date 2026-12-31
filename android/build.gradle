@@ -1,0 +1,50 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+apply plugin: 'com.android.library'
+apply plugin: 'org.jetbrains.kotlin.android'
+
+def safeExtGet(prop, fallback) {
+    rootProject.ext.has(prop) ? rootProject.ext.get(prop) : fallback
+}
+
+android {
+    namespace "com.rlhealthcare.joytech"
+    compileSdk safeExtGet("compileSdkVersion", 36)
+
+    defaultConfig {
+        minSdk safeExtGet("minSdkVersion", 24)
+        targetSdk safeExtGet("targetSdkVersion", 36)
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+    // Joytech vendor AARs are vendored in ./libs
+    flatDir {
+        dirs 'libs'
+    }
+}
+
+dependencies {
+    // React Native is provided by the host app.
+    compileOnly "com.facebook.react:react-android"
+
+    // Joytech BP SDK. `api` makes these reach the consuming app.
+    api(name: 'bloodpressurelibrary', ext: 'aar')
+    api(name: 'bluetoothlibrary', ext: 'aar')
+}
